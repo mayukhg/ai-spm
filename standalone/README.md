@@ -4,6 +4,8 @@
 
 ## Sign in
 
+The page opens already signed in as the demo user `ciso.synthetic`. Reloading the page signs that user back in whenever no one is signed in, so to try another account, log out and sign in without reloading.
+
 Every synthetic account uses the password `Synthetic123!`:
 
 | Username | Role |

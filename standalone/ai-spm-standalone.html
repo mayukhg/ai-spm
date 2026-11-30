@@ -619,7 +619,7 @@ function seed() {
     integrations: { siemForwarding: true, slackNotifications: true, emailAlerts: true, webhookEndpoints: ["/api/security/ai-threat-webhook"] },
     riskScoring: { baseScore: 50, multipliers: { critical: 2.0, high: 1.5, medium: 1.0, low: 0.5 }, decayFactor: 0.95 } };
   return {
-    version: 1, seededAt, sessionUserId: null, theme: "dark", users, assets, vulns, alerts, snapshots, threatConfig,
+    version: 1, seededAt, sessionUserId: 1, theme: "dark", users, assets, vulns, alerts, snapshots, threatConfig,
     frameworks: [{ id: 1, name: "NIST AI RMF", version: "1.0", description: "AI risk management framework", category: "ai_specific", isActive: true }, { id: 2, name: "GDPR", version: "2016/679", description: "EU privacy regulation", category: "data_privacy", isActive: true }],
     assessments: [
       { id: 1, assetId: 1, frameworkId: 1, score: 80, status: "partially_compliant", assessedBy: 4, findings: { source: "synthetic-baseline" }, recommendations: "", assessedAt: isoAgo(60e3) },
@@ -1437,6 +1437,8 @@ setInterval(() => { if (S && me() && route() === "/system-monitoring" && ui.smAu
 
 /* ---------------- boot ---------------- */
 S = load();
+/* Open already signed in as the demo user (ciso.synthetic) when no one is signed in. */
+if (!me()) { const demo = S.users.find((u) => u.username === "ciso.synthetic" && u.isActive); if (demo) S.sessionUserId = demo.id; }
 for (const r of S.reports) if (r.status === "pending" || r.status === "running") Object.assign(r, { status: "failed", error: "Interrupted: the page was closed while this report was being written. Generate it again." });
 save();
 if (!location.hash) location.hash = me() ? "#/" : "#/auth";
